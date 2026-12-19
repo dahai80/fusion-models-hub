@@ -477,6 +477,15 @@ All inference calls (chat/completions/embeddings) are logged to the audit trail 
 | GET | `/api/v1/downloads/{task_id}` | Get download task status/progress |
 | DELETE | `/api/v1/downloads/{task_id}` | Cancel download task |
 
+### Catalog (#102, #113)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/v1/catalog` | Static catalog list (`models` array, `total`, `schemaVersion`) |
+| GET | `/api/v1/catalog/{name}` | Single entry by canonical HF name (`org/model`), also accepts legacy `org--model` / `org__model` slugs |
+
+One entry per model under `catalog/models/*.json` (file name = name with `/` escaped as `__`). The entry marked `"default": true` is the promoted default general-purpose model (#113: `mlx-community/Qwen3.5-4B-MLX-4bit` — ties the 27B incumbent on probe-0002 at ~1/6 memory). Exactly one default is enforced by the CI gate (`python ci/validate_catalog.py`). Format: `catalog/README.md`.
+
 ### Batch & Sync
 
 | Method | Path | Description |

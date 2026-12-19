@@ -62,6 +62,9 @@ class CatalogEntry(BaseModel):
     modality: Modality
     capabilities: Capabilities = Field(default_factory=Capabilities)
     quantizations: list[str] = Field(default_factory=list)
+    # #113: promotion marker — exactly one entry may carry default=true
+    # (enforced by validate_dir); means "default general-purpose model".
+    default: bool = False
 
     @model_validator(mode="after")
     def _check(self):
@@ -94,4 +97,9 @@ def validate_dir(path) -> list[CatalogEntry]:
         except ValueError as e:
             raise ValueError(f"{f}: invalid JSON: {e}") from e
         entries.append(validate_entry(data, source=str(f)))
+    # #113: at most one entry may be marked default — two defaults is an
+    # ambiguous promotion state and fails loudly here (CI gate).
+    defaults = [e.name for e in entries if e.default]
+    if len(defaults) > 1:
+        raise ValueError(f"multiple catalog entries marked default: {defaults}")
     return entries

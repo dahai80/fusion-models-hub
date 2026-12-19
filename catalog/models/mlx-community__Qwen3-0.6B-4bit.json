@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "mlx-community--Qwen2.5-VL-7B-Instruct-4bit",
+  "name": "mlx-community/Qwen3-0.6B-4bit",
   "hubId": "",
   "revision": "",
   "contextWindowTokens": 32768,
@@ -12,8 +12,7 @@
   },
   "modality": {
     "input": [
-      "text",
-      "image"
+      "text"
     ],
     "output": [
       "text"
@@ -21,8 +20,8 @@
   },
   "capabilities": {
     "functionCall": true,
-    "reasoning": false,
-    "vision": true,
+    "reasoning": true,
+    "vision": false,
     "embedding": false
   },
   "quantizations": [

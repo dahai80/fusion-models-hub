@@ -26,5 +26,6 @@
   },
   "quantizations": [
     "4bit"
-  ]
+  ],
+  "default": true
 }

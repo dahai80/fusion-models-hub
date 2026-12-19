@@ -25,7 +25,7 @@ Issue [#102](https://github.com/dahai80/fusion-models-hub/issues/102) — one de
 ```json
 {
   "schemaVersion": 1,
-  "name": "mlx-community--Qwen3-8B-4bit",
+  "name": "mlx-community/Qwen3-8B-4bit",
   "hubId": "",
   "revision": "",
   "contextWindowTokens": 32768,
@@ -37,7 +37,8 @@ Issue [#102](https://github.com/dahai80/fusion-models-hub/issues/102) — one de
   },
   "modality": { "input": ["text"], "output": ["text"] },
   "capabilities": { "functionCall": true, "reasoning": true, "vision": false, "embedding": false },
-  "quantizations": ["4bit"]
+  "quantizations": ["4bit"],
+  "default": false
 }
 ```
 
@@ -50,6 +51,7 @@ Issue [#102](https://github.com/dahai80/fusion-models-hub/issues/102) — one de
 | `modality.input` / `modality.output` | non-empty lists; values from `text`, `image`, `audio`, `video` |
 | `capabilities` | boolean flags: `functionCall`, `reasoning`, `vision`, `embedding` |
 | `quantizations` | free-form labels, e.g. `4bit`, `8bit`, `bf16` |
+| `default` | optional boolean (#113). Exactly one entry across the catalog may be `true` = the promoted default general-purpose model (currently `mlx-community/Qwen3.5-4B-MLX-4bit`, probe-0002 tie with the 27B incumbent at ~1/6 memory). `validate_dir` rejects two defaults; `ci/validate_catalog.py` also fails when none is marked. |
 
 Unknown fields are rejected (fail loudly on drift). Validator: `python ci/validate_catalog.py [dir]` (exit 1 on any invalid file). The hub also validates on read — `GET /api/v1/catalog` serves only entries that pass the schema.
 

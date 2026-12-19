@@ -69,6 +69,38 @@ class TestCatalogDir:
             validate_dir(tmp_path)
 
 
+class TestDefaultPromotion:
+    # #113: default marker + uniqueness + exactly-one-default CI gate.
+    def test_default_field_optional(self):
+        assert validate_entry(_entry()).default is False
+        assert validate_entry(_entry(default=True)).default is True
+
+    def test_seeded_catalog_has_exactly_one_default(self):
+        entries = validate_dir(Path(__file__).resolve().parents[1] / "catalog" / "models")
+        defaults = [e.name for e in entries if e.default]
+        assert defaults == ["mlx-community/Qwen3.5-4B-MLX-4bit"]
+
+    def test_two_defaults_rejected(self, tmp_path):
+        (tmp_path / "a.json").write_text(json.dumps(_entry(name="a", default=True)))
+        (tmp_path / "b.json").write_text(json.dumps(_entry(name="b", default=True)))
+        with pytest.raises(ValueError, match="multiple catalog entries marked default"):
+            validate_dir(tmp_path)
+
+    def test_ci_gate_rejects_missing_default(self, tmp_path):
+        (tmp_path / "a.json").write_text(json.dumps(_entry(name="a")))
+        import subprocess
+        import sys
+
+        r = subprocess.run(
+            [sys.executable, "ci/validate_catalog.py", str(tmp_path)],
+            capture_output=True,
+            text=True,
+            cwd=str(Path(__file__).resolve().parents[1]),
+        )
+        assert r.returncode == 1
+        assert "expected exactly 1 default" in r.stdout
+
+
 @pytest.fixture
 def settings(tmp_path):
     return Settings(
@@ -124,6 +156,21 @@ class TestCatalogApi:
         body = resp.json()
         assert body["total"] == 1
         assert body["models"][0]["name"] == "good"
+
+    async def test_get_by_hf_name_and_legacy_slugs(self, client, settings):
+        # #113: canonical org/model names reachable via raw path and legacy
+        # seed slugs (org--model, org__model).
+        Path(settings.catalog_dir).mkdir(parents=True)
+        Path(settings.catalog_dir, "org__m.json").write_text(json.dumps(_entry(name="org/m")))
+        for path in (
+            "/api/v1/catalog/org/m",
+            "/api/v1/catalog/org--m",
+            "/api/v1/catalog/org__m",
+            "/api/v1/catalog/org%2Fm",
+        ):
+            resp = await client.get(path)
+            assert resp.status_code == 200, (path, resp.text)
+            assert resp.json()["name"] == "org/m"
 
     async def test_get_missing_404(self, client):
         resp = await client.get("/api/v1/catalog/nope")

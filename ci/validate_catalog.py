@@ -28,7 +28,12 @@ def main() -> int:
     if dupes:
         print(f"FM-CATALOG ERROR: duplicate model names: {dupes}")
         return 1
-    print(f"FM-CATALOG OK: {len(entries)} entries valid in {target}")
+    # #113: exactly one default = the promoted general-purpose model.
+    defaults = [e.name for e in entries if e.default]
+    if len(defaults) != 1:
+        print(f"FM-CATALOG ERROR: expected exactly 1 default entry, got {defaults}")
+        return 1
+    print(f"FM-CATALOG OK: {len(entries)} entries valid in {target}, default={defaults[0]}")
     return 0
 
 

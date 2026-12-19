@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "mlx-community--Qwen2.5-VL-7B-Instruct-8bit",
+  "name": "mlx-community/Kokoro-82M-bf16",
   "hubId": "",
   "revision": "",
   "contextWindowTokens": 32768,
@@ -12,20 +12,19 @@
   },
   "modality": {
     "input": [
-      "text",
-      "image"
+      "text"
     ],
     "output": [
-      "text"
+      "audio"
     ]
   },
   "capabilities": {
-    "functionCall": true,
+    "functionCall": false,
     "reasoning": false,
-    "vision": true,
+    "vision": false,
     "embedding": false
   },
   "quantizations": [
-    "8bit"
+    "bf16"
   ]
 }
