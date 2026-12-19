@@ -37,10 +37,14 @@ async def list_catalog(settings: SettingsDep):
     return {"models": entries, "total": len(entries), "schemaVersion": 1}
 
 
-@router.get("/{name}")
+@router.get("/{name:path}")
 async def get_catalog_entry(name: str, settings: SettingsDep):
+    # #113: names are canonical HF ids (org/model). Accept the raw name, a
+    # percent-encoded org%2Fmodel (path param may arrive decoded), or the
+    # legacy seed slugs (org--model, org__model) so old consumers keep working.
     entries = _load_entries(settings)
+    variants = {name, name.replace("--", "/"), name.replace("__", "/")}
     for e in entries:
-        if e["name"] == name:
+        if e["name"] in variants:
             return e
     raise HTTPException(status_code=404, detail=f"Catalog entry not found: {name}")

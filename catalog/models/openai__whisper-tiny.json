@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "name": "BAAI--bge-m3",
+  "name": "openai/whisper-tiny",
   "hubId": "",
   "revision": "",
-  "contextWindowTokens": 8192,
+  "contextWindowTokens": 32768,
   "maxOutputTokens": 8192,
   "pricing": {
     "currency": "USD",
@@ -12,7 +12,7 @@
   },
   "modality": {
     "input": [
-      "text"
+      "audio"
     ],
     "output": [
       "text"
@@ -22,7 +22,7 @@
     "functionCall": false,
     "reasoning": false,
     "vision": false,
-    "embedding": true
+    "embedding": false
   },
   "quantizations": []
 }

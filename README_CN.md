@@ -313,6 +313,18 @@ fmh keys deactivate <key_id>                              # 吊销（轮换 = �
 | DELETE | `/api/v1/cluster/nodes/{id}` | 移除节点 |
 | POST | `/api/v1/cluster/nodes/{id}/heartbeat` | 节点心跳 |
 
+### 目录（#102、#113）
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/api/v1/catalog` | 静态目录列表（`models` 数组、`total`、`schemaVersion`） |
+| GET | `/api/v1/catalog/{name}` | 单条目录，支持规范 HF 名称（`org/model`）及旧版 `org--model` / `org__model` 别名 |
+
+每个模型一个文件，位于 `catalog/models/*.json`（文件名 = 名称中 `/` 转义为 `__`）。
+标记 `"default": true` 的条目即晋升的通用默认模型（#113：
+`mlx-community/Qwen3.5-4B-MLX-4bit` — probe-0002 与 27B 现有默认模型打平，显存约 1/6）。
+CI 门控强制有且仅有一个 default（`python ci/validate_catalog.py`）。格式见 `catalog/README.md`。
+
 ### 批量与同步
 
 | 方法 | 路径 | 说明 |

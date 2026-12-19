@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "Qwen--Qwen3-8B",
+  "name": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
   "hubId": "",
   "revision": "",
   "contextWindowTokens": 32768,
@@ -15,7 +15,7 @@
       "text"
     ],
     "output": [
-      "text"
+      "audio"
     ]
   },
   "capabilities": {
@@ -24,5 +24,7 @@
     "vision": false,
     "embedding": false
   },
-  "quantizations": []
+  "quantizations": [
+    "8bit"
+  ]
 }

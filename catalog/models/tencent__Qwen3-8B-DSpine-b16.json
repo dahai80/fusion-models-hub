@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "mlx-community--VibeThinker-3B-8bit",
+  "name": "tencent/Qwen3-8B-DSpine-b16",
   "hubId": "",
   "revision": "",
   "contextWindowTokens": 32768,
@@ -19,12 +19,10 @@
     ]
   },
   "capabilities": {
-    "functionCall": false,
-    "reasoning": false,
+    "functionCall": true,
+    "reasoning": true,
     "vision": false,
     "embedding": false
   },
-  "quantizations": [
-    "8bit"
-  ]
+  "quantizations": []
 }

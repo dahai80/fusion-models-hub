@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "name": "tencent--Qwen3-8B-DSpine-b16",
+  "name": "mlx-community/all-MiniLM-L6-v2-4bit",
   "hubId": "",
   "revision": "",
-  "contextWindowTokens": 32768,
+  "contextWindowTokens": 8192,
   "maxOutputTokens": 8192,
   "pricing": {
     "currency": "USD",
@@ -19,10 +19,12 @@
     ]
   },
   "capabilities": {
-    "functionCall": true,
-    "reasoning": true,
+    "functionCall": false,
+    "reasoning": false,
     "vision": false,
-    "embedding": false
+    "embedding": true
   },
-  "quantizations": []
+  "quantizations": [
+    "4bit"
+  ]
 }

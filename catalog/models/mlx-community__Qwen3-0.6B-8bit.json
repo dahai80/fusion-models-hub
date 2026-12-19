@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "openai--whisper-tiny",
+  "name": "mlx-community/Qwen3-0.6B-8bit",
   "hubId": "",
   "revision": "",
   "contextWindowTokens": 32768,
@@ -12,17 +12,19 @@
   },
   "modality": {
     "input": [
-      "audio"
+      "text"
     ],
     "output": [
       "text"
     ]
   },
   "capabilities": {
-    "functionCall": false,
-    "reasoning": false,
+    "functionCall": true,
+    "reasoning": true,
     "vision": false,
     "embedding": false
   },
-  "quantizations": []
+  "quantizations": [
+    "8bit"
+  ]
 }

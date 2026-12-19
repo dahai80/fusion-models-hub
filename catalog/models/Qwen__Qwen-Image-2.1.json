@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "mlx-community--Qwen3-0.6B-8bit",
+  "name": "Qwen/Qwen-Image-2.1",
   "hubId": "",
   "revision": "",
   "contextWindowTokens": 32768,
@@ -12,7 +12,8 @@
   },
   "modality": {
     "input": [
-      "text"
+      "text",
+      "image"
     ],
     "output": [
       "text"
@@ -20,11 +21,9 @@
   },
   "capabilities": {
     "functionCall": true,
-    "reasoning": true,
-    "vision": false,
+    "reasoning": false,
+    "vision": true,
     "embedding": false
   },
-  "quantizations": [
-    "8bit"
-  ]
+  "quantizations": []
 }
