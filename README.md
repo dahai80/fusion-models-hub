@@ -16,6 +16,9 @@ source_of_truth:
 
 # Fusion Model Hub
 
+
+Part of the **Fusion** ecosystem: local-first AI infrastructure for Apple Silicon. Unified model repository and management center for the Fusion-MLX ecosystem on macOS Apple Silicon Explore the full stack on the [dahai80 GitHub profile](https://github.com/dahai80).
+<!-- readme-search-keywords -->
 [![CI](https://github.com/dahai80/fusion-models-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/dahai80/fusion-models-hub/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
